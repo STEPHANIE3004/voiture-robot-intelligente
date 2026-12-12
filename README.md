@@ -20,7 +20,7 @@
 [![Arduino](https://img.shields.io/badge/Arduino-Mega_2560-00979d?style=for-the-badge&logo=arduino&logoColor=white)](https://arduino.cc)
 [![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-3%2F4-c51a4a?style=for-the-badge&logo=raspberry-pi&logoColor=white)](https://raspberrypi.org)
 
-[![Dataset](https://img.shields.io/badge/Validé_sur-NTHU--DDD_133K_images-22c55e?style=flat-square)](https://github.com)
+[![Dataset](https://img.shields.io/badge/Seuils_testés_sur-8_000_images_NTHU--DDD-22c55e?style=flat-square)](https://github.com)
 [![Norme](https://img.shields.io/badge/Norme_EAD-EN_50436-f59e0b?style=flat-square)](https://www.en-standard.eu)
 [![ADAS](https://img.shields.io/badge/Timing-ADAS_Bosch%2FarXiv_2408.05836-8b5cf6?style=flat-square)](https://arxiv.org/abs/2408.05836)
 [![Licence](https://img.shields.io/badge/Licence-MIT-6366f1?style=flat-square)](LICENSE)
@@ -192,7 +192,7 @@ Le système réagit de façon **graduée** : d’abord un avertissement discret,
 
 ## 🔐 Protocole alcool — Norme EN 50436
 
-L’Éthylotest Anti-Démarrage (EAD) est une **norme européenne réelle** (EN 50436-1/2). Le système l’implémente fidèlement avec le capteur MQ-3.
+L’Éthylotest Anti-Démarrage (EAD) est une **norme européenne réelle** (EN 50436-1/2). Le système s’inspire du protocole EN 50436 avec le capteur MQ-3.
 
 ```
   Conducteur souffle dans le capteur MQ-3
@@ -280,7 +280,7 @@ python main.py --simulate --scenario danger
 
 ## 📊 Validation sur dataset académique — NTHU-DDD
 
-Les seuils retenus ont été validés sur le **NTHU Driver Drowsiness Detection dataset** : 133 042 images, 35 conducteurs, 4 ethnies.
+Les seuils retenus ont été testés sur 8 000 images échantillonnées du **NTHU Driver Drowsiness Detection dataset** (133 042 images au total, 35 conducteurs, 4 ethnies).
 
 ```
   Script : telecharger_et_analyser.ps1
@@ -388,8 +388,8 @@ Bibliothèques requises : `MFRC522` · `Adafruit SSD1306` · `Adafruit GFX` · `
 | NHTSA — *PERCLOS: A Valid Psychophysiological Measure of Alertness* | Seuil PERCLOS 30 % |
 | arXiv 2408.05836 — *Driver Drowsiness Detection Systems* | Timing Alerte 1→2 (4 s) |
 | Bosch / Valeo / Mobileye — spécifications ADAS | Fenêtre d’intervention totale 5–8 s |
-| Norme EN 50436-1/2 — *Alcohol Interlock Systems* | Protocole EAD complet |
-| Weng et al. — *NTHU-DDD Dataset* | Validation seuils (133 042 images) |
+| Norme EN 50436-1/2 — *Alcohol Interlock Systems* | Inspiration du protocole EAD |
+| Weng et al. — *NTHU-DDD Dataset* | Test des seuils (8 000 images sur 133 042) |
 
 ---
 
