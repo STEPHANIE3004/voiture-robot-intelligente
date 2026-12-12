@@ -21,7 +21,7 @@
 [![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-3%2F4-c51a4a?style=for-the-badge&logo=raspberry-pi&logoColor=white)](https://raspberrypi.org)
 
 [![Dataset](https://img.shields.io/badge/Seuils_testés_sur-8_000_images_NTHU--DDD-22c55e?style=flat-square)](https://github.com)
-[![Norme](https://img.shields.io/badge/Norme_EAD-EN_50436-f59e0b?style=flat-square)](https://www.en-standard.eu)
+[![Norme](https://img.shields.io/badge/Inspiré_de-EN_50436-f59e0b?style=flat-square)](https://www.en-standard.eu)
 [![ADAS](https://img.shields.io/badge/Timing-ADAS_Bosch%2FarXiv_2408.05836-8b5cf6?style=flat-square)](https://arxiv.org/abs/2408.05836)
 [![Licence](https://img.shields.io/badge/Licence-MIT-6366f1?style=flat-square)](LICENSE)
 
