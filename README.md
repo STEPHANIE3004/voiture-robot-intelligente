@@ -31,7 +31,7 @@
 
 ## 💡 C’est quoi ce projet ?
 
-La somnolence au volant est responsable de **20 à 30 % des accidents mortels** sur autoroute. Ce projet implémente un système embarqué qui surveille le conducteur en temps réel via une caméra, détecte les signes de fatigue ou d’alcoolémie, et prend le contrôle du véhicule si nécessaire — **sans aucune connexion à internet**.
+La somnolence au volant est responsable de **20 à 30 % des accidents mortels** sur autoroute. Ce projet implémente un système embarqué qui surveille le conducteur en temps réel via une caméra, détecte les signes de fatigue ou d’alcoolémie, et prend le contrôle du véhicule si nécessaire, **sans aucune connexion à internet**.
 
 Le système est entièrement autonome : il tourne sur un **Raspberry Pi** couplé à un **Arduino Mega 2560**, lit 5 signaux biométriques du visage du conducteur à 30 images par seconde, et peut déclencher un stationnement automatique d’urgence si le conducteur ne réagit plus.
 
@@ -39,7 +39,7 @@ Le système est entièrement autonome : il tourne sur un **Raspberry Pi** coupl�
 
 ---
 
-## 🎬 Démo — testez en 2 minutes, aucun install
+## 🎬 Démo : testez en 2 minutes, aucun install
 
 <div align="center">
 
@@ -53,7 +53,7 @@ Le système est entièrement autonome : il tourne sur un **Raspberry Pi** coupl�
 
 Ce que la démo fait réellement :
 
-- ✅ Calibration personnalisée sur **150 images (~5 s)** — les seuils s’adaptent à votre visage
+- ✅ Calibration personnalisée sur **150 images (~5 s)** : les seuils s’adaptent à votre visage
 - ✅ **5 signaux biométriques** analysés en temps réel, fusionnés en score de fatigue 0–100
 - ✅ **3 chemins de détection indépendants** pour déclencher l’alerte (yeux, PERCLOS, fréquence de clignement)
 - ✅ Cascade d’alertes complète : Normal → Alerte 1 → Alerte 2 → **Alerte 3 (irréversible) → Pilotage automatique**
@@ -76,7 +76,7 @@ Le système analyse simultanément **5 signaux extraits du visage** à chaque im
 | 👁‍🗨 **BLINK RATE** | Nombre de clignements par minute | Comptage sur la dernière minute | **< 10/min** |
 | 💬 **MAR** *(Mouth Aspect Ratio)* | Bâillements | Rapport géométrique de 8 points autour de la bouche | **> 0.65** |
 
-> **EAR, MAR** sont des formules géométriques calculées à partir des 478 points du visage détectés par MediaPipe — aucun modèle entraîné sur des visages «somnolents», tout est calculé mathématiquement.
+> **EAR, MAR** sont des formules géométriques calculées à partir des 478 points du visage détectés par MediaPipe : aucun modèle entraîné sur des visages «somnolents», tout est calculé mathématiquement.
 
 ### Score de fatigue en temps réel
 
@@ -94,23 +94,23 @@ Les 5 signaux contribuent chacun à un **score de fatigue affiché de 0 à 100**
 
 ### 3 chemins indépendants pour déclencher l’Alerte 1
 
-Le score est un indicateur visuel. La logique de déclenchement d’alerte, elle, utilise 3 chemins distincts — ce qui rend le système bien plus robuste :
+Le score est un indicateur visuel. La logique de déclenchement d’alerte, elle, utilise 3 chemins distincts, ce qui rend le système bien plus robuste :
 
 ```
-  CHEMIN 1 — EAR / HEAD PITCH
+  CHEMIN 1 : EAR / HEAD PITCH
   Yeux fermés OU tête tombée pendant 40 images consécutives (~1,3 s)
   → C’est le signal principal, visible sur la barre de progression
 
-  CHEMIN 2 — PERCLOS  (déclenche directement, sans attendre 40 images)
+  CHEMIN 2 : PERCLOS  (déclenche directement, sans attendre 40 images)
   Plus de 30 % des images des 2 dernières secondes : yeux fermés
   → Détecte les micro-endormissements, même si la tête reste droite
 
-  CHEMIN 3 — BLINK RATE  (déclenche directement)
+  CHEMIN 3 : BLINK RATE  (déclenche directement)
   Moins de 10 clignements par minute
   → Détecte la baisse de vigilance AVANT que les yeux ne se ferment
 ```
 
-> ⚠️ Le **MAR** (bâillement) contribue au score et incrémente un compteur affiché, mais ne déclenche pas d’alerte seul — un bâillement isolé est tout à fait normal.
+> ⚠️ Le **MAR** (bâillement) contribue au score et incrémente un compteur affiché, mais ne déclenche pas d’alerte seul : un bâillement isolé est tout à fait normal.
 
 ### Pourquoi une calibration personnalisée ?
 
@@ -125,7 +125,7 @@ Sans ça, un conducteur aux yeux naturellement petits serait en alerte permanent
 
 ---
 
-## 🚨 Cascade d’alertes — du signal à l’action
+## 🚨 Cascade d’alertes : du signal à l’action
 
 Le système réagit de façon **graduée** : d’abord un avertissement discret, puis de plus en plus fort, jusqu’au pilotage automatique si le conducteur ne réagit jamais.
 
@@ -181,16 +181,16 @@ Le système réagit de façon **graduée** : d’abord un avertissement discret,
 
 | Transition | Durée | Pourquoi cette valeur |
 |------------|:-----:|-----------------------|
-| Conduite → Alerte 1 (EAR/HEAD) | **~1,3 s** | 40 images à 30 fps — standard académique (arXiv 2408.05836) |
+| Conduite → Alerte 1 (EAR/HEAD) | **~1,3 s** | 40 images à 30 fps, standard académique (arXiv 2408.05836) |
 | Conduite → Alerte 1 (PERCLOS/BLINK) | **immédiat** | Dès que le seuil est franchi |
 | Alerte 1 → Alerte 2 | **4 s** | Temps de réaction moyen : 1,5–2 s · microsommeil : jusqu’à 15 s |
 | Alerte 2 → Alerte 3 | **4 s** | Fenêtre d’intervention ADAS totale : 5–8 s (Bosch / Valeo / Mobileye) |
-| Alerte 3 → Pilotage | **1,3 s** | Affichage visible avant engagement — irréversible |
+| Alerte 3 → Pilotage | **1,3 s** | Affichage visible avant engagement (irréversible) |
 | Alerte 1 ou 2 → Conduite | **immédiat** | Dès que EAR > seuil (conducteur a rouvert les yeux) |
 
 ---
 
-## 🔐 Protocole alcool — Norme EN 50436
+## 🔐 Protocole alcool : Norme EN 50436
 
 L’Éthylotest Anti-Démarrage (EAD) est une **norme européenne réelle** (EN 50436-1/2). Le système s’inspire du protocole EN 50436 avec le capteur MQ-3.
 
@@ -221,7 +221,7 @@ L’Éthylotest Anti-Démarrage (EAD) est une **norme européenne réelle** (EN 
 
 ---
 
-## 🛸 Pilotage automatique — ce qui se passe à l’Alerte 3
+## 🛸 Pilotage automatique : ce qui se passe à l’Alerte 3
 
 Une fois l’Alerte 3 déclenchée, après 1,3 s d’affichage irréversible, le système prend entièrement le contrôle :
 
@@ -268,7 +268,7 @@ Sur le vrai véhicule : suivi de ligne par capteurs TCRT5000, validation par tag
    [ Camera conducteur - 640 x 480 - 30 fps ]
 ```
 
-> La démo navigateur utilise **MediaPipe Face Landmarker** (JS, 478 points) chargé depuis CDN. Le code Raspberry Pi utilise **MediaPipe Face Mesh** (Python, 468 points) avec le modèle embarqué localement — aucune connexion internet requise en production.
+> La démo navigateur utilise **MediaPipe Face Landmarker** (JS, 478 points) chargé depuis CDN. Le code Raspberry Pi utilise **MediaPipe Face Mesh** (Python, 468 points) avec le modèle embarqué localement, aucune connexion internet requise en production.
 
 **Tester sans matériel :**
 ```bash
@@ -278,7 +278,7 @@ python main.py --simulate --scenario danger
 
 ---
 
-## 📊 Validation sur dataset académique — NTHU-DDD
+## 📊 Validation sur dataset académique : NTHU-DDD
 
 Les seuils retenus ont été testés sur 8 000 images échantillonnées du **NTHU Driver Drowsiness Detection dataset** (133 042 images au total, 35 conducteurs, 4 ethnies).
 
@@ -293,13 +293,13 @@ Les seuils retenus ont été testés sur 8 000 images échantillonnées du **NTH
 
 | Métrique | AUC ROC | Seuil retenu | Validé | Note |
 |----------|:-------:|:------------:|:------:|------|
-| **EAR** | **0.678** | **0.261** | ✅ | Cohérent littérature — minimise les faux négatifs (sécurité critique) |
+| **EAR** | **0.678** | **0.261** | ✅ | Cohérent littérature, minimise les faux négatifs (sécurité critique) |
 | **MAR** | 0.454 | 0.655 | ✅ | AUC modeste mais seuil confirmé par Abtahi 2014 |
-| **HEAD** | — | calibré | ✅ | Pas de seuil universel possible — calibration individuelle |
-| **PERCLOS** | — | 30 % | ✅ | Standard NHTSA — indépendant du dataset |
-| **BLINK** | — | 10 /min | ✅ | Consensus clinique somnolence |
+| **HEAD** | - | calibré | ✅ | Pas de seuil universel possible : calibration individuelle |
+| **PERCLOS** | - | 30 % | ✅ | Standard NHTSA, indépendant du dataset |
+| **BLINK** | - | 10 /min | ✅ | Consensus clinique somnolence |
 
-> L’AUC EAR de 0.678 (contre > 0.85 en littérature) s’explique par l’absence de calibration individuelle dans NTHU-DDD — ce qui confirme précisément l’intérêt de la calibration personnalisée de ce projet.
+> L’AUC EAR de 0.678 (contre > 0.85 en littérature) s’explique par l’absence de calibration individuelle dans NTHU-DDD, ce qui confirme précisément l’intérêt de la calibration personnalisée de ce projet.
 
 ---
 
@@ -334,7 +334,7 @@ voiture-robot-intelligente/
 
 ## 🚀 Lancer le projet
 
-### Démo navigateur (recommandé — zéro dépendance)
+### Démo navigateur (recommandé : zéro dépendance)
 
 ```bash
 git clone https://github.com/<votre-username>/voiture-robot-intelligente
@@ -375,7 +375,7 @@ Bibliothèques requises : `MFRC522` · `Adafruit SSD1306` · `Adafruit GFX` · `
 | `ALERTE2_MS` | 4 000 ms | Délai Alerte 1 → Alerte 2 |
 | `ALERTE3_MS` | 4 000 ms | Délai Alerte 2 → Alerte 3 |
 | `ALERTE3_HOLD_MS` | 1 300 ms | Affichage Alerte 3 avant pilotage (irréversible) |
-| `DUREE_BLOCAGE_S` | 1 800 s | Blocage EAD (30 min — EN 50436) |
+| `DUREE_BLOCAGE_S` | 1 800 s | Blocage EAD (30 min, EN 50436) |
 
 ---
 
@@ -383,13 +383,13 @@ Bibliothèques requises : `MFRC522` · `Adafruit SSD1306` · `Adafruit GFX` · `
 
 | Source | Utilisation |
 |--------|-------------|
-| Soukupová & Čech (2016) — *Real-Time Eye Blink Detection using Facial Landmarks* | Formule EAR, 6 landmarks / œil |
-| Abtahi et al. (2014) — *YawDD: A yawning detection dataset* | Formule MAR, seuil 0.65 |
-| NHTSA — *PERCLOS: A Valid Psychophysiological Measure of Alertness* | Seuil PERCLOS 30 % |
-| arXiv 2408.05836 — *Driver Drowsiness Detection Systems* | Timing Alerte 1→2 (4 s) |
-| Bosch / Valeo / Mobileye — spécifications ADAS | Fenêtre d’intervention totale 5–8 s |
-| Norme EN 50436-1/2 — *Alcohol Interlock Systems* | Inspiration du protocole EAD |
-| Weng et al. — *NTHU-DDD Dataset* | Test des seuils (8 000 images sur 133 042) |
+| Soukupová & Čech (2016), *Real-Time Eye Blink Detection using Facial Landmarks* | Formule EAR, 6 landmarks / œil |
+| Abtahi et al. (2014), *YawDD: A yawning detection dataset* | Formule MAR, seuil 0.65 |
+| NHTSA, *PERCLOS: A Valid Psychophysiological Measure of Alertness* | Seuil PERCLOS 30 % |
+| arXiv 2408.05836, *Driver Drowsiness Detection Systems* | Timing Alerte 1→2 (4 s) |
+| Bosch / Valeo / Mobileye, spécifications ADAS | Fenêtre d’intervention totale 5–8 s |
+| Norme EN 50436-1/2, *Alcohol Interlock Systems* | Inspiration du protocole EAD |
+| Weng et al., *NTHU-DDD Dataset* | Test des seuils (8 000 images sur 133 042) |
 
 ---
 
@@ -401,4 +401,4 @@ Bibliothèques requises : `MFRC522` · `Adafruit SSD1306` · `Adafruit GFX` · `
 
 ## 👩‍💻 Auteure
 
-**Vanelle Stéphanie MANGOUA** — Recherche d’alternance en IA & Systèmes Embarqués
+**Vanelle Stéphanie MANGOUA** (recherche d’alternance en IA & Systèmes Embarqués)
